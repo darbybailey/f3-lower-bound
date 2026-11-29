@@ -1,9 +1,19 @@
 # CHANGELOG — f(3) preprint v2 vs v1
 
-**Status.** Reserved unpublished new version of Zenodo 10.5281/zenodo.19722202, under the existing concept DOI 10.5281/zenodo.19722201. Version DOI: 10.5281/zenodo.24486265. Do not overwrite v1. Do not open a new concept DOI.
+**Status.** Version 2.0 was published on Zenodo as version DOI 10.5281/zenodo.24486265, a new version of 10.5281/zenodo.19722202 under the concept DOI 10.5281/zenodo.19722201. Version 2.1 (November 2026 corrections, below) is a further new version under the same concept DOI; its version DOI is assigned at publication.
+
+**v2.1 corrections (November 2026). No bound, theorem statement, certificate file or archive is changed.**
+
+1. **Theorem 1 proof and §3.3.** The earlier floating-point error formula $3\varepsilon N\max|t_i|$ is not a valid summation bound. §3.3 now gives the standard recursive-summation bound $\gamma_{n-1}\sum|x_i|\approx 1.6\times 10^{-9}$ for the $Z_{11}$ step (Higham 2002, §4.2), which supports $3.00849$ but not ten digits. Theorem 1 is now proved from the 24 July 2026 exact-integer certificate, `f3_certificate.json`, `raw_chain`, step `Z11`: $3.0084928720217740271996<H(Z_{11})<3.0084928720217740272055$. The abstract and the Zenodo description are updated to match.
+2. **Independent recheck.** New program `recheck_f3_raw_chain_Z11.py` recomputes the counts, shifts and maxima of raw-chain steps $Z_1$--$Z_{11}$ and encloses $H(Z_{11})$ inside the certificate interval using exact rational arithmetic.
+3. **Publication status (§7, this changelog, Zenodo description).** Statements that the version DOI was reserved, that the repository held only the April files, and that the GitHub default branch lacked the $Z_{14}$--$Z_{32}$ materials are updated to the published state.
+4. **`f3_certify.py` (§7).** The July certificate's generating program is not in the deposit or the repository; §7 now says so and points to the recheck program instead.
+5. **Walker (§8).** The search is described as in Walker (arXiv:2203.06045v2, §4): branch-and-bound over $3$-free digit sets for $b\le 158$, with heuristic pruning for $159\le b\le 400$. The word "exhaustive" is removed.
+6. **AI disclosure (§9).** One paragraph added for the v2.1 corrections.
+7. **Repository only.** `SHA256SUMS.txt` lists repository files by their real paths, so `sha256sum -c SHA256SUMS.txt` passes.
 
 **v1 (April 2026; Zenodo 10.5281/zenodo.19722202; concept 10.5281/zenodo.19722201).**
-Computational theorem $f(3)\ge 3.0084928720$ at $Z_{11}$, by Wróblewski pairing of Behrend blocks $B(6,q,r)$ (and the earlier $p=4$ steps) on the greedy seed $G_3$, with a C+Python enumeration kernel and an IEEE 754 error certificate. Supporting streamed values $H(Z_{12})=3.0084948386$ and $H(Z_{13})=3.0084958842$. Construction in v1 ran $p=6$ through $Z_{13}$.
+Computational theorem $f(3)\ge 3.0084928720$ at $Z_{11}$, by Wróblewski pairing of Behrend blocks $B(6,q,r)$ (and the earlier $p=4$ steps) on the greedy seed $G_3$, with a C+Python enumeration kernel and an IEEE 754 error certificate (that error bound is corrected in v2.1; Theorem 1 now rests on the July interval certificate). Supporting streamed values $H(Z_{12})=3.0084948386$ and $H(Z_{13})=3.0084958842$. Construction in v1 ran $p=6$ through $Z_{13}$.
 
 **What this v2 revision adds (August 2026).**
 
@@ -28,6 +38,6 @@ It does not replace or withdraw the April $Z_{11}$ computational certificate. It
 
 **Canonical v1 DOI (unchanged).** 10.5281/zenodo.19722202.
 
-**This version DOI.** 10.5281/zenodo.24486265 (new version of 10.5281/zenodo.19722202; concept 10.5281/zenodo.19722201).
+**Version 2.0 DOI.** 10.5281/zenodo.24486265 (new version of 10.5281/zenodo.19722202; concept 10.5281/zenodo.19722201).
 
-**Upload pack for reserved record 24486265.** Typeset PDF, this markdown, this CHANGELOG, and `f3_lower_frontier_Z32_2026-08-29.zip` (SHA-256 `120aa0b44fb90065364ec5c533265b1ad9c19c71af8f973396c788726f1d1a86`). Headline Theorem 1 remains 3.0084928720; the Z32 number is Theorem 3 only, with the Z24 hypotheses. Recommended additional attachments (not in the Z32 zip; needed to inspect Theorem 2's July certificate): `F3_CERTIFICATE.txt` and `f3_certificate.json`. A later public GitHub update to `darbybailey/f3-lower-bound` should add the v2 packet, checksums, and citation DOI, and should also attach the source, checkpoint, and checksums v1 already promised so the record is no longer PDF-only.
+**Published record 24486265 (version 2.0).** Files: the typeset PDF, the markdown source, this CHANGELOG, `f3_lower_frontier_Z32_2026-08-29.zip` (SHA-256 `120aa0b44fb90065364ec5c533265b1ad9c19c71af8f973396c788726f1d1a86`), `F3_CERTIFICATE.txt` and `f3_certificate.json`. The Z32 number is Theorem 3 only, with the Z24 hypotheses. The public GitHub repository `darbybailey/f3-lower-bound` holds the v1 source, checkpoint and checksums, the v2 manuscript source, the July certificate, the unpacked Z32 packet, and the citation DOI.

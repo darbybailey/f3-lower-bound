@@ -33,9 +33,10 @@ abstract: >
   f(3) >= 3.008500858304852623, conditional on the Z24 outward-rounded
   moment-certificate integers. The v1 implementation uses a Python driver
   with an embedded C kernel compiled at runtime, using unsigned __int128
-  arithmetic and strtod() to handle overflow hazards at Z12 and beyond, and
-  includes a floating-point error certificate confirming the Z11 margin
-  exceeds the total IEEE 754 error bound by a factor exceeding 10^15.
+  arithmetic and strtod() to handle overflow hazards at Z12 and beyond.
+  Version 2.1 corrects the floating-point error bound printed for Z11 and
+  proves the Z11 theorem from the exact-integer interval certificate
+  3.0084928720217740271996 < H(Z11) < 3.0084928720217740272055.
 keywords:
   - "arithmetic progressions"
   - "harmonic sums"
