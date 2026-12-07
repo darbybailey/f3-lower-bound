@@ -1,21 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this software or results, please cite the Version 2.0 paper below."
+message: "If you use this software or results, please cite the paper below (version 3.0; version DOI assigned at publication, concept DOI 10.5281/zenodo.19722201)."
 type: software
 authors:
   - family-names: "McDonough"
     given-names: "Darby Bailey"
     orcid: "https://orcid.org/0000-0003-4072-6191"
     affiliation: "Pip Projects, Inc. / Digital Sidewalk Lab"
-title: "An Improved Computational Lower Bound for f(3) via Wróblewski's Recursive Pairing of Behrend Sphere Blocks"
-version: "2.0"
-date-released: "2026-08-29"
+title: "Improved Computational Lower Bounds for f(3): Wróblewski Pairing and Mixed-Radix Behrend Blocks"
+version: "3.0"
 url: "https://github.com/darbybailey/f3-lower-bound"
 repository-code: "https://github.com/darbybailey/f3-lower-bound"
-doi: "10.5281/zenodo.24486265"
+doi: "10.5281/zenodo.19722201"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24486265"
-    description: "Version 2.0 DOI (published 2026-08-29)"
+    description: "Version 2.0 DOI (deposited 2026-11-24; record publication date 2026-08-29)"
   - type: doi
     value: "10.5281/zenodo.19722201"
     description: "Concept DOI (resolves to the latest version)"
@@ -24,6 +23,11 @@ identifiers:
     description: "Version 1.0 DOI (published 2026-04-24; f(3) >= 3.0084928720 at Z11)"
 license: MIT
 abstract: >
+  Version 3.0 proves f(3) >= 3.0085748053179328135 from an explicit
+  twenty-stage chain of mixed-radix Behrend blocks glued by window
+  separation (Kiichi, Shiori and Rin 2026), certified in exact integer and
+  rational arithmetic; it is not formalized in Lean 4. It folds in the
+  version 2.1 corrections and retains the earlier theorems.
   Version 2.0 retains the April 2026 computational theorem
   f(3) >= 3.0084928720 at Z11 (DOI 10.5281/zenodo.19722202) and records two
   subsequent extensions of the same Wróblewski pairing of Behrend sphere
@@ -33,9 +37,10 @@ abstract: >
   f(3) >= 3.008500858304852623, conditional on the Z24 outward-rounded
   moment-certificate integers. The v1 implementation uses a Python driver
   with an embedded C kernel compiled at runtime, using unsigned __int128
-  arithmetic and strtod() to handle overflow hazards at Z12 and beyond, and
-  includes a floating-point error certificate confirming the Z11 margin
-  exceeds the total IEEE 754 error bound by a factor exceeding 10^15.
+  arithmetic and strtod() to handle overflow hazards at Z12 and beyond.
+  Version 2.1 corrects the floating-point error bound printed for Z11 and
+  proves the Z11 theorem from the exact-integer interval certificate
+  3.0084928720217740271996 < H(Z11) < 3.0084928720217740272055.
 keywords:
   - "arithmetic progressions"
   - "harmonic sums"
@@ -46,6 +51,8 @@ keywords:
   - "certified computation"
   - "Jensen inequality"
   - "exact rational certificate"
+  - "mixed-radix Behrend blocks"
+  - "window separation"
 preferred-citation:
   type: article
   authors:
@@ -53,13 +60,34 @@ preferred-citation:
       given-names: "Darby Bailey"
       orcid: "https://orcid.org/0000-0003-4072-6191"
       affiliation: "Pip Projects, Inc. / Digital Sidewalk Lab"
-  title: "An Improved Computational Lower Bound for f(3) via Wróblewski's Recursive Pairing of Behrend Sphere Blocks"
+  title: "Improved Computational Lower Bounds for f(3): Wróblewski Pairing and Mixed-Radix Behrend Blocks"
   year: 2026
-  month: 8
-  doi: "10.5281/zenodo.24486265"
-  url: "https://doi.org/10.5281/zenodo.24486265"
-  version: "2.0"
+  month: 12
+  doi: "10.5281/zenodo.19722201"
+  url: "https://doi.org/10.5281/zenodo.19722201"
+  version: "3.0"
+  notes: "Concept DOI shown; the version 3.0 DOI is assigned at publication."
 references:
+  - type: article
+    authors:
+      - family-names: "McDonough"
+        given-names: "Darby Bailey"
+        orcid: "https://orcid.org/0000-0003-4072-6191"
+    title: "An Improved Computational Lower Bound for f(3) via Wróblewski's Recursive Pairing of Behrend Sphere Blocks"
+    year: 2026
+    month: 11
+    doi: "10.5281/zenodo.24486265"
+    url: "https://doi.org/10.5281/zenodo.24486265"
+    version: "2.0"
+  - type: article
+    authors:
+      - name: "Kiichi"
+      - name: "Shiori"
+      - name: "Rin"
+    title: "Two explicit sets with large reciprocal sum and no 3-term or 4-term arithmetic progression: f(3) >= 3.0085385 and f(4) >= 4.4397534742 for Erdős problem #169, machine-checked in Lean 4"
+    year: 2026
+    month: 10
+    url: "https://computoergosum.com/principia/papers/erdos169-ap-free-reciprocal-sums.pdf"
   - type: article
     authors:
       - family-names: "McDonough"

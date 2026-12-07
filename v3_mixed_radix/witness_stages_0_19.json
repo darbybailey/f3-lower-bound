@@ -1,0 +1,26 @@
+{
+ "source": "Transcribed from the Gemini report of 2026-12-05 (gemini-2026-12-05/gemini_report_2026-12-05.txt), Section 5 table 'First 20 Certified Stages of the Lean-4-Ready Witness'. Digit specs are LSB -> MSB as (p, c) x multiplicity. Columns min/max/first_offset/cardinality/leaves/cum_lower are Gemini's printed values, used here only as claims to be checked.",
+ "head": "Szekeres/G3 set {1 + sum e_i 3^i : e_i in {0,1}, i < 16}, 65,536 elements, max 21,523,361",
+ "stages": [
+  {"stage":0,"M":3,"digits":[[4,1,9]],"r":5,"card":64512,"min":400,"max":20176403,"first_offset":43046723,"leaves":2976,"cum_lower":"3.00628337056771"},
+  {"stage":1,"M":1,"digits":[[4,1,10]],"r":5,"card":258048,"min":2801,"max":141234823,"first_offset":373946926,"leaves":1024,"cum_lower":"3.00687003134014"},
+  {"stage":2,"M":1,"digits":[[4,1,9],[3,0,2]],"r":5,"card":559104,"min":400,"max":504400479,"first_offset":1030357896,"leaves":576,"cum_lower":"3.00731661058914"},
+  {"stage":3,"M":1,"digits":[[6,2,8],[7,2,1]],"r":12,"card":1139712,"min":32210,"max":1392978414,"first_offset":3069515950,"leaves":1480,"cum_lower":"3.00762705063405"},
+  {"stage":4,"M":1,"digits":[[4,1,11],[3,0,1]],"r":6,"card":2838528,"min":2801,"max":4943297249,"first_offset":9405756603,"leaves":768,"cum_lower":"3.00787077520228"},
+  {"stage":5,"M":1,"digits":[[6,2,10]],"r":13,"card":5959680,"min":193261,"max":12968519039,"first_offset":28698102102,"leaves":216,"cum_lower":"3.00804238277473"},
+  {"stage":6,"M":1,"digits":[[10,4,3],[8,3,6]],"r":26,"card":12418560,"min":221012,"max":39063927425,"first_offset":83332855760,"leaves":512,"cum_lower":"3.00816475235232"},
+  {"stage":7,"M":1,"digits":[[6,2,10],[5,1,1]],"r":14,"card":28876800,"min":193261,"max":116716445882,"first_offset":244793124346,"leaves":180,"cum_lower":"3.00826179166554"},
+  {"stage":8,"M":1,"digits":[[8,3,9],[10,4,1]],"r":26,"card":69276672,"min":13072098,"max":365198841964,"first_offset":726695146834,"leaves":640,"cum_lower":"3.00833905394461"},
+  {"stage":9,"M":1,"digits":[[10,4,5],[8,3,3],[9,3,1],[8,3,1]],"r":32,"card":147155968,"min":413064,"max":1065493454915,"first_offset":2183761833400,"leaves":576,"cum_lower":"3.00839403178730"},
+  {"stage":10,"M":1,"digits":[[8,3,9],[7,2,2]],"r":26,"card":352338432,"min":1630848,"max":3248439404464,"first_offset":6498509750502,"leaves":392,"cum_lower":"3.00843822167106"},
+  {"stage":11,"M":1,"digits":[[12,5,6],[10,4,4]],"r":48,"card":789660672,"min":14043483,"max":9646078501701,"first_offset":19493895048236,"leaves":1000,"cum_lower":"3.00847115795886"},
+  {"stage":12,"M":1,"digits":[[14,6,2],[12,5,8]],"r":60,"card":1836051456,"min":46364568,"max":28544307770356,"first_offset":58279919012908,"leaves":1728,"cum_lower":"3.00849681444123"},
+  {"stage":13,"M":1,"digits":[[14,6,9],[12,5,1]],"r":74,"card":4422666240,"min":461944869,"max":87693909132481,"first_offset":174517627606309,"leaves":2352,"cum_lower":"3.00851736146932"},
+  {"stage":14,"M":1,"digits":[[12,5,8],[10,4,3]],"r":57,"card":10466256896,"min":174964225,"max":268567349056964,"first_offset":530778248886661,"leaves":100,"cum_lower":"3.00853332770566"},
+  {"stage":15,"M":1,"digits":[[14,6,3],[12,5,8]],"r":69,"card":23927846912,"min":512569545,"max":770697049073416,"first_offset":1598690845958800,"leaves":144,"cum_lower":"3.00854554887384"},
+  {"stage":16,"M":1,"digits":[[14,6,10],[12,5,1]],"r":83,"card":58587359232,"min":1624206336,"max":2367746394882127,"first_offset":4738774764925342,"leaves":168,"cum_lower":"3.00855558130397"},
+  {"stage":17,"M":1,"digits":[[16,7,7],[14,6,4]],"r":102,"card":140981204992,"min":1924833252,"max":7310663653048723,"first_offset":14417181263816605,"leaves":196,"cum_lower":"3.00856349436859"},
+  {"stage":18,"M":1,"digits":[[17,7,10],[15,6,1]],"r":126,"card":335494966784,"min":1573976587,"max":22207802018095064,"first_offset":43935643436150554,"leaves":255,"cum_lower":"3.00856968734795"},
+  {"stage":19,"M":1,"digits":[[20,9,3],[18,8,8]],"r":153,"card":818946523136,"min":13169603196,"max":66789484978638991,"first_offset":132932915689304827,"leaves":324,"cum_lower":"3.00857468067674"}
+ ]
+}
