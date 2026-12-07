@@ -1,0 +1,2 @@
+PASS blocks=196 3-AP-free; chains=200 brute-forced 3-AP-free; negative controls rejected=37999; hull_ok([1,z],[a,a+t]) accepted only when a>=max(2z,z+t+1)
+condW selftest PASS
