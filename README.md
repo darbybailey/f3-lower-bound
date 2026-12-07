@@ -1,32 +1,79 @@
-# f(3) Lower Bound — Improved Computational Result
+# f(3) Lower Bound — Improved Computational Results
 
-**Version 2.0 (published 2026-08-29): f(3) ≥ 3.008500858304852623**
+**Version 3.0 (December 2026, draft; version DOI assigned at publication): f(3) ≥ 3.0085748053179328135**
 
-**Version 2.1 (November 2026 corrections; version DOI assigned at publication).** No bound changes. The proof of the Version 1.0 theorem now rests on the exact-integer July interval certificate (re-checked by `checks/recheck_f3_raw_chain_Z11.py`), the floating-point error bound is corrected, and the publication status and the description of Walker's search are brought up to date. See `f3_v2_CHANGELOG.md`.
+> McDonough, D. B. (2026). *Improved Computational Lower Bounds for f(3):
+> Wróblewski Pairing and Mixed-Radix Behrend Blocks.* Preprint, Version 3.0.
+> Concept DOI: [10.5281/zenodo.19722201](https://doi.org/10.5281/zenodo.19722201)
+> (this always resolves to the latest version).
 
-This repository contains the implementation and certificates for:
+Version 3.0 proves **f(3) ≥ 3.0085748053179328135** using an explicit finite
+3-AP-free set. The set is Wróblewski's Szekeres head followed by **20 verified
+stages** of mixed-radix Behrend blocks, glued by the window-separation condition
+(W) of Kiichi, Shiori and Rin (2026).
 
-> McDonough, D. B. (2026). *An Improved Computational Lower Bound for f(3)
-> via Wróblewski's Recursive Pairing of Behrend Sphere Blocks.* Preprint,
-> Version 2.0, published 2026-08-29.
-> Version DOI: [10.5281/zenodo.24486265](https://doi.org/10.5281/zenodo.24486265).
-> Concept DOI: [10.5281/zenodo.19722201](https://doi.org/10.5281/zenodo.19722201).
-
-Version 2.0 retains the April 2026 computational theorem and records two later
-extensions of the same Wróblewski pairing of Behrend sphere blocks:
+- **Exact arithmetic.** The harmonic sum is enclosed in exact integer and
+  rational arithmetic, rounded down only, to a width of 4.16×10⁻³³. (W) is
+  checked in exact integers at all 20 stages.
+- **Not formalized in Lean 4.**
+- **Prior work.** The previous best bound we know of is Kiichi, Shiori and
+  Rin's f(3) ≥ 3.0085385. It is Lean-checked and was first posted on
+  26 September 2026, with the manuscript dated 3 October 2026.
+- **What else v3.0 contains.** It keeps Theorems 1–3 of the earlier versions
+  unchanged and folds in the November 2026 v2.1 corrections (see
+  `f3_v2.1_CHANGELOG.md`).
 
 | Version | Bound | Basis | DOI |
 |---|---|---|---|
-| **2.0** (2026-08-29) | **f(3) ≥ 3.008500858304852623** | Exact-rational Jensen steps Z₂₅–Z₃₂, conditional on the Z₂₄ checkpoint integers | [10.5281/zenodo.24486265](https://doi.org/10.5281/zenodo.24486265) |
+| **3.0** (Dec 2026, draft) | **f(3) ≥ 3.0085748053179328135** | 20-stage mixed-radix chain, exact-integer/rational certificate (`v3_mixed_radix/`); not Lean-formalized | assigned at publication (concept [10.5281/zenodo.19722201](https://doi.org/10.5281/zenodo.19722201)) |
+| **2.0** (deposited 2026-11-24) | **f(3) ≥ 3.008500858304852623** | Exact-rational Jensen steps Z₂₅–Z₃₂, conditional on the Z₂₄ checkpoint integers | [10.5281/zenodo.24486265](https://doi.org/10.5281/zenodo.24486265) |
 | 2.0, Theorem 2 | f(3) ≥ 3.008500752707 | Interval-certified adaptive chain Z₁₄–Z₂₃ (24 July 2026 certificate) | same Version 2.0 record |
-| **1.0** (2026-04-24) | **f(3) ≥ 3.0084928720** | C+Python enumeration at Z₁₁; ten digits certified by the exact-integer interval 3.0084928720217740271996 < H(Z₁₁) < 3.0084928720217740272055 (v2.1 §3.3) | [10.5281/zenodo.19722202](https://doi.org/10.5281/zenodo.19722202) |
+| **1.0** (2026-04-24) | **f(3) ≥ 3.0084928720** | C+Python enumeration at Z₁₁; ten digits certified by the exact-integer interval 3.0084928720217740271996 < H(Z₁₁) < 3.0084928720217740272055 | [10.5281/zenodo.19722202](https://doi.org/10.5281/zenodo.19722202) |
 
-The Version 1.0 computational spine in this repository is unchanged. The Version 2.0
-paper, changelog, July certificate, and Z₃₂ packet are added alongside it.
-The typeset Version 2.0 PDF and the Z₃₂ zip are on the Zenodo record; checksums
-are in `SHA256SUMS.txt`. Those two binaries are not duplicated in this git tree.
+**Earlier versions are preserved unchanged.**
 
-This result improves the best published lower bound due to Wróblewski (1984).
+- The Version 1.0 computational spine is untouched.
+- These Version 2.0 files are byte-identical to the published v2.0 record:
+  - the manuscript source `paper/Improved_Computational_Lower_Bound_f3_v2.md`
+  - `f3_v2_CHANGELOG.md`
+  - the July certificate in `certificate/`
+  - the unpacked Z₃₂ packet in `z32_packet/`
+- Version 3.0 is added alongside them: `paper/Improved_Computational_Lower_Bound_f3_v3.0.md`,
+  `f3_v3.0_CHANGELOG.md` and `v3_mixed_radix/`.
+- The typeset PDFs and the Z₃₂ zip are on the Zenodo records. Their checksums
+  are listed below.
+
+---
+
+## Version 3.0: mixed-radix chain (`v3_mixed_radix/`)
+
+Run the checker (Python 3.8+, standard library only, about 90 s on 8 cores):
+
+```bash
+cd v3_mixed_radix
+python3 verify_mixed_radix_stages.py witness_stages_0_19.json 96
+```
+
+The last two lines printed are:
+
+    FINAL lower  3.008574805317932813586988815674
+    FINAL upper  3.008574805317932813586988815674
+
+Every stage line shows `params=OK hull=OK condW=OK`.
+
+Optional cross-checks:
+
+```bash
+python3 crosscheck_enumerate.py 4          # direct enumeration of stages 0–3; writes set_stages_0_3.txt
+gcc -O3 -fopenmp -o ap3_bruteforce ap3_bruteforce.c
+./ap3_bruteforce set_stages_0_3.txt        # prints three_APs_found=0 (2,215,936 elements)
+python3 miniature_selftest.py              # random miniature blocks and chains, brute-forced
+python3 prefix_bracket_compare.py          # the looser prefix bracket, for comparison only
+```
+
+Files: `witness_stages_0_19.json` (stage data), `verify_mixed_radix_stages.py`
+(checker), `certificate_stages_0_19_K96.json` and `verify_K96.out` (its output),
+the cross-check scripts with their outputs, and `SHA256SUMS.txt`.
 
 ---
 
@@ -35,7 +82,7 @@ This result improves the best published lower bound due to Wróblewski (1984).
 ```
 README.md           This file
 LICENSE             MIT License
-CITATION.cff        Citation metadata (Version 2.0)
+CITATION.cff        Citation metadata (Version 3.0)
 f3_lower_bound.py   v1 main script — construction, verification, and extension
 z_state.json        v1 verified Z₁₃ checkpoint (resume without recomputing Z₁₂)
 DEVNOTES.md         Engineering history, overflow bugs found and fixed, GCP notes
@@ -43,8 +90,14 @@ SHA256SUMS.txt      SHA-256 of every file in this repository, by path
 paper/Improved_Computational_Lower_Bound_f3.pdf
                     v1 typeset preprint (unchanged)
 paper/Improved_Computational_Lower_Bound_f3_v2.md
-                    Version 2.0 manuscript source
+                    Version 2.0 manuscript source (unchanged)
+paper/Improved_Computational_Lower_Bound_f3_v3.0.md
+                    Version 3.0 manuscript source
 f3_v2_CHANGELOG.md  Version 2.0 vs 1.0 changelog (byte-identical to the Zenodo file)
+f3_v2.1_CHANGELOG.md
+                    November 2026 v2.1 corrections (folded into Version 3.0)
+f3_v3.0_CHANGELOG.md
+                    Version 3.0 changelog
 certificate/        24 July 2026 interval certificate (Theorems 1 and 2)
   F3_CERTIFICATE.txt
   f3_certificate.json
@@ -59,14 +112,14 @@ z32_packet/         August 2026 analytic-extension packet (from the Zenodo zip)
   frontier_summary.json
   README.md
   SHA256SUMS.txt
+v3_mixed_radix/     Version 3.0 witness, exact checker, certificate, cross-checks
 ```
 
 The Version 2.0 record is published: Version DOI
 [10.5281/zenodo.24486265](https://zenodo.org/records/24486265), concept DOI
 [10.5281/zenodo.19722201](https://zenodo.org/doi/10.5281/zenodo.19722201).
-The changelog in this repository is the Version 2.1 text, which records the
-published state; the changelog file on the Version 2.0 record still calls that
-DOI reserved.
+`f3_v2_CHANGELOG.md` is the Version 2.0 file exactly as deposited, so it still
+calls that DOI reserved. The corrected wording is in `f3_v2.1_CHANGELOG.md`.
 
 ---
 
@@ -192,7 +245,7 @@ Z₁₁. That formula is not a valid summation bound. The standard bound for
 recursive summation, γ₍ₙ₋₁₎ Σ|xᵢ| ≈ (n−1)u Σ|xᵢ| (Higham 2002, §4.2), is about
 1.6×10⁻⁹ for the Z₁₁ step: enough for 3.00849, not for ten digits.
 
-Version 2.1 therefore proves f(3) ≥ 3.0084928720 from the 24 July 2026
+The v2.1 corrections, carried into Version 3.0, therefore prove f(3) ≥ 3.0084928720 from the 24 July 2026
 exact-integer certificate (`certificate/f3_certificate.json`, `raw_chain`,
 step `Z11`):
 

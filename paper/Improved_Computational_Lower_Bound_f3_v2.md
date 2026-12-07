@@ -3,30 +3,27 @@ title: "An Improved Computational Lower Bound for $f(3)$ via Wróblewski's Recur
 author: "Darby Bailey McDonough"
 orcid: "0000-0003-4072-6191"
 affiliation: "Pip Projects, Inc. · Digital Sidewalk Lab · Independent Researcher"
-doi: "to be assigned at publication (new version after 10.5281/zenodo.24486265)"
-previous-version-doi: "10.5281/zenodo.24486265"
+doi: "10.5281/zenodo.24486265"
 concept-doi: "10.5281/zenodo.19722201"
 v1-doi: "10.5281/zenodo.19722202"
-version: "2.1"
-date: "November 2026"
+version: "2.0"
+date: "August 2026"
 license: "CC BY 4.0"
 ---
 
 # An Improved Computational Lower Bound for $f(3)$ via Wróblewski's Recursive Pairing of Behrend Sphere Blocks
 
-**August 2026 revision:** analytic Jensen extension of the pairing chain through $Z_{32}$\
-**November 2026 corrections (v2.1):** proof of Theorem 1 rebased on the exact-integer interval certificate; publication status, the description of Walker's search, and the reproducibility notes corrected. No bound is changed.
+**August 2026 revision:** analytic Jensen extension of the pairing chain through $Z_{32}$
 
 Darby Bailey McDonough\
 Pip Projects, Inc. · Digital Sidewalk Lab · Independent Researcher\
 ORCID: 0000-0003-4072-6191
 
-Preprint — April 2026, revised August 2026 (v2), corrected November 2026 (v2.1)\
+Preprint — April 2026, revised August 2026 (v2)\
 CC BY 4.0
 
 Correspondence: ORCID 0000-0003-4072-6191\
-This version (2.1) DOI: assigned at publication; concept DOI 10.5281/zenodo.19722201 resolves to the latest version\
-Version 2.0 DOI: 10.5281/zenodo.24486265\
+This version DOI: 10.5281/zenodo.24486265\
 Canonical v1 DOI: 10.5281/zenodo.19722202 (concept 10.5281/zenodo.19722201)\
 GitHub: https://github.com/darbybailey/f3-lower-bound/
 
@@ -40,7 +37,7 @@ We report a revised lower bound
 $$f(3)\ge 3.008500858304852623,$$
 obtained from a finite explicit $3$-AP-free subset of the positive integers. The April 2026 version of this paper established the certified computational bound
 $$f(3)\ge 3.0084928720$$
-at the pairing step $Z_{11}$, by a C+Python enumeration of Wróblewski's recursive pairing of Behrend sphere blocks. In this version that theorem rests on the exact-integer interval certificate of 24 July 2026, which gives $3.0084928720217740271996<H(Z_{11})<3.0084928720217740272055$; the floating-point error bound printed in earlier versions is corrected in §3.3 and is no longer used in the proof. Supporting streamed values at $Z_{12}$ and $Z_{13}$ were $H=3.0084948386$ and $H=3.0084958842$. The construction in that version used $p=6$ through $Z_{13}$.
+at the pairing step $Z_{11}$, by a C+Python enumeration of Wróblewski's recursive pairing of Behrend sphere blocks, together with an IEEE 754 error certificate. Supporting streamed values at $Z_{12}$ and $Z_{13}$ were $H=3.0084948386$ and $H=3.0084958842$. The construction in that version used $p=6$ through $Z_{13}$.
 
 The present August 2026 revision retains the $Z_{11}$ theorem and records two subsequent extensions of the same pairing construction. First, an interval-certified adaptive chain $Z_{14}$--$Z_{23}$ (certificate of 24 July 2026) yields
 $$f(3)\ge 3.008500752707.$$
@@ -233,27 +230,13 @@ void go(int pos, int rem, unsigned __int128 val,
 
 Shifts `S1`, `S2`, and `S3` are read via `strtod()`. `unsigned __int128` is available on GCC $\ge 4.6$ and Clang $\ge 3.1$ on standard $64$-bit platforms.
 
-### 3.3. Floating-point accuracy at $Z_{11}$ and the interval certificate (corrected in v2.1)
+### 3.3. Floating-point error certificate at $Z_{11}$
 
-Versions 1.0 and 2.0 bounded the floating-point error of the $Z_{11}$ step by $3\varepsilon N\max|t_i|\approx 2.85\times 10^{-21}$, with $N\approx 3.88\times 10^{12}$ additions and $\max|t_i|\approx 2.20\times 10^{-18}$. That formula is not a valid bound for floating-point summation: the rounding error of each addition is proportional to the running partial sum, not to the size of the term being added. The standard bound for recursive summation of $n$ terms is
+Let $N=3\times 1{,}293{,}635{,}551{,}232\approx 3.88\times 10^{12}$ be the number of floating-point additions in the $Z_{11}$ step, let $\varepsilon=2^{-53}\approx 1.11\times 10^{-16}$ be IEEE 754 double-precision machine epsilon, and let $\max|t_i|\le 1/s_1^{\min}\approx 2.20\times 10^{-18}$ be the largest possible term magnitude. Denominator rounding contributes at most $\delta_{\mathrm{den}}\le\varepsilon N\max|t_i|$. Summation error, by standard backward analysis (Higham 2002, Theorem 4.1), contributes at most $\delta_{\mathrm{sum}}\le 2\varepsilon N\max|t_i|$. Combined,
 $$
-|E_n|\le\gamma_{n-1}\sum_{i=1}^{n}|x_i|,\qquad \gamma_{n-1}=\frac{(n-1)u}{1-(n-1)u}\approx (n-1)u,
+\delta H\le 3\varepsilon N\max|t_i|\approx 2.85\times 10^{-21}.
 $$
-where $u=2^{-53}$ is the unit roundoff (Higham 2002, §4.2, bound (4.4)). For the $Z_{11}$ step, $n-1\approx 3.88\times 10^{12}$ and the terms sum to the step gain, about $3.70\times 10^{-6}$, so this bound is about $1.6\times 10^{-9}$. That supports $H(Z_{11})>3.00849$, but not all ten printed digits of $3.0084928720$. The kernel's per-thread Kahan compensation has a smaller worst-case bound, $(2u+O(nu^2))\sum_i|x_i|$ (Higham 2002, §4.3), but the denominator rounding, the thread merge and the accumulation of $H$ across steps were not given a complete written analysis, so this version does not rely on it.
-
-The ten printed digits are certified instead by exact integer arithmetic. The 24 July 2026 certificate `f3_certificate.json` contains, under `raw_chain`, the un-normalized chain of the April computation: the same seed, blocks, shifts and node counts, and values that agree with the April table in §3.4 to every printed digit. Its step `Z11` records the integer endpoints
-$$
-\mathtt{cum\_lo\_int}=30084928720217740271996163865657182004922,
-$$
-$$
-\mathtt{cum\_hi\_int}=30084928720217740272054418603155924906812,
-$$
-read at scale $10^{40}$, so that
-$$
-3.0084928720217740271996<H(Z_{11})<3.0084928720217740272055.
-$$
-These endpoints were rechecked for v2.1 by a separately written exact-integer program, included as
-`recheck_f3_raw_chain_Z11.py`. For each of $Z_1,\dots,Z_{11}$ it recomputes the node count and the exact power sums of the block by digit dynamic programming, recomputes the shifts and terminal maxima from the pairing formulas of §2.2, and encloses the increment between two rationals using the exact Taylor identity for $1/(S+v)$ with an explicit remainder. Every count, shift and maximum equals the certificate's integer, and at every step the program's enclosure, of width below $10^{-30}$, lies inside the certificate interval.
+The margin $\Delta=3.0084928720-3.00849=2.872\times 10^{-6}$ exceeds this conservative bound by a factor exceeding $10^{15}$. Therefore $H(Z_{11})>3.00849$ is numerically certified under IEEE 754 double-precision arithmetic.
 
 ### 3.4. Verification protocol and streamed results
 
@@ -407,9 +390,7 @@ No result of that screening is imported beyond the eight explicit blocks listed 
 **Theorem 1 (April 2026; retained).**
 $$f(3)\ge 3.0084928720.$$
 
-*Proof.* By Lemmas 1 and 2 (equivalently, by the convexity proposition and pairing theorem of the April text), $Z_{11}$ is $3$-AP-free. By §3.3, the exact-integer interval certificate (`f3_certificate.json`, `raw_chain`, step `Z11`) gives
-$$H(Z_{11})>3.0084928720217740271996>3.0084928720.$$
-Since $Z_{11}$ is a finite $3$-AP-free subset of $\mathbb{N}^+$, $f(3)\ge 3.0084928720$. The April floating-point enumeration, whose node count $1{,}293{,}635{,}551{,}232$ equals the certificate's, agrees with this interval to every printed digit and is retained as a cross-check. $\square$
+*Proof.* By Lemmas 1 and 2 (equivalently, by the convexity proposition and pairing theorem of the April text), $Z_{11}$ is $3$-AP-free. By §3.3, the computed harmonic sum $3.0084928720$ is certified to exceed $3.00849$: the margin $\Delta=2.872\times 10^{-6}$ exceeds the conservative total floating-point error bound $\delta H\le 2.85\times 10^{-21}$ by a factor exceeding $10^{15}$. Two independent implementations with matching node count $1{,}293{,}635{,}551{,}232$ and matching $H$ values provide a cross-check against computational error. Since $Z_{11}$ is a $3$-AP-free subset of $\mathbb{N}^+$ with that certified harmonic sum, $f(3)\ge 3.0084928720$. $\square$
 
 **Theorem 2 (July 2026 certificate).**
 Assume Lemmas 1 and 2, the dual-count and integer-truncation assertions of the 24 July 2026 certificate, and the adaptive schedule of §4.2. Then
@@ -446,9 +427,9 @@ Theorem 3 is conditional on the $Z_{24}$ integers. Those integers are not derive
 
 ## 7. Reproducibility
 
-**April 2026 computational spine.** The public repository https://github.com/darbybailey/f3-lower-bound/ contains the April spine (`f3_lower_bound.py`, the verified $Z_{13}$ checkpoint `z_state.json`, `DEVNOTES.md`, the version 1.0 PDF and `LICENSE`) together with the version 2 materials: the manuscript source in `paper/`, the July certificate in `certificate/`, the unpacked analytic-extension packet in `z32_packet/`, the changelog, `README.md`, `SHA256SUMS.txt` and `CITATION.cff`. Requirements: Python $3.8$ or later (standard library only) and GCC $\ge 4.6$ or Clang $\ge 3.1$. OpenMP is optional; the two implementations agree at the stated $Z_{12}$ checkpoint. Running `python f3_lower_bound.py` compiles the C kernel, reconstructs the $Z_{11}$ shift chain, and resumes from `z_state.json` when that file is present. The canonical v1 deposit is Zenodo $10.5281/\mathrm{zenodo}.19722202$ (concept $10.5281/\mathrm{zenodo}.19722201$). Version 2.0 is published as version DOI $10.5281/\mathrm{zenodo}.24486265$.
+**April 2026 computational spine.** The public repository https://github.com/darbybailey/f3-lower-bound/ contains `f3_lower_bound.py`, the verified $Z_{13}$ checkpoint `z_state.json`, `README.md`, `SHA256SUMS.txt`, `CITATION.cff`, and `LICENSE`. Requirements: Python $3.8$ or later (standard library only) and GCC $\ge 4.6$ or Clang $\ge 3.1$. OpenMP is optional; the two implementations agree at the stated $Z_{12}$ checkpoint. Running `python f3_lower_bound.py` compiles the C kernel, reconstructs the $Z_{11}$ shift chain, and resumes from `z_state.json` when that file is present. The canonical v1 deposit is Zenodo $10.5281/\mathrm{zenodo}.19722202$ (concept $10.5281/\mathrm{zenodo}.19722201$). This revision is reserved as version DOI $10.5281/\mathrm{zenodo}.24486265$.
 
-**July 2026 certificate.** The file `F3_CERTIFICATE.txt` (24 July 2026) is the integer record of the normalized chain through $Z_{13}$ and the adaptive chain $Z_{14}$--$Z_{23}$. The file's header names a generating program, `f3_certify.py`; that program is not included in this deposit or in the public repository. The certificate's integers can be checked directly: the $Z_{11}$ interval used in Theorem 1 is rechecked by `recheck_f3_raw_chain_Z11.py` (§3.3, included in this deposit and in the repository under `checks/`), and the $12$-decimal lowers in §4.2 are copied from the certificate. The adaptive steps $Z_{14}$--$Z_{23}$ behind Theorem 2 have not been recomputed by a separately written program for this version.
+**July 2026 certificate.** The file `F3_CERTIFICATE.txt` (24 July 2026) is the integer record of the normalized chain through $Z_{13}$ and the adaptive chain $Z_{14}$--$Z_{23}$. Its own reproduction line is `python3 f3_certify.py all`. The $12$-decimal lowers in §4.2 are taken from that file.
 
 **August 2026 analytic-extension packet.** The packet `f3_lower_frontier_Z32_2026-08-29.zip` has SHA-256
 ```
@@ -465,7 +446,7 @@ f(3) >= 3.008500858304852623
 ```
 A supporting increment check, `z32_increment.py`, prints $Z_{32}-Z_{24}=6.6836423623\times 10^{-8}$ from the published truncations. The block-identity and pairing-interval audits used in §2 live with the same date stamp and printed `PASS` on the recorded runs (`T_p` identity on $20136$ triples; pairing hull, zero fail flags).
 
-Version 2.0 was published as version DOI $10.5281/\mathrm{zenodo}.24486265$, a new version of $10.5281/\mathrm{zenodo}.19722202$ under the concept DOI $10.5281/\mathrm{zenodo}.19722201$. This version 2.1 is a further new version under the same concept DOI. The analytic-extension packet and the July certificate files are attached to the Zenodo record. The public GitHub default branch holds the $Z_{14}$--$Z_{32}$ materials in `certificate/` and `z32_packet/`.
+This revision has reserved version DOI $10.5281/\mathrm{zenodo}.24486265$, issued as a new version of $10.5281/\mathrm{zenodo}.19722202$ under the concept DOI $10.5281/\mathrm{zenodo}.19722201$. The analytic-extension packet is attached to that record. The public GitHub default branch has not yet been updated to include the $Z_{14}$--$Z_{32}$ materials.
 
 ---
 
@@ -473,13 +454,13 @@ Version 2.0 was published as version DOI $10.5281/\mathrm{zenodo}.24486265$, a n
 
 Wróblewski (1984) established $f(3)\ge 3.00849$ using the identical pairing construction on an ODRA 1305 mainframe. The April 2026 version of the present paper extended the $p=6$ computation through $Z_{13}$, added the overflow safeguards required at $Z_{12}$ and beyond, and certified $f(3)\ge 3.0084928720$ at $Z_{11}$. That version is the canonical public record: DOI $10.5281/\mathrm{zenodo}.19722202$.
 
-Walker (2022, rev. 2025, §4) ran a branch-and-bound search over $3$-free digit sets modulo $b$ for every base $b\le 158$, looking for Kempner sets whose harmonic sum exceeds that of the greedy set $G_3$; for $159\le b\le 400$ the search added heuristic pruning (an asserted upper bound on the size of the digit set, and for $317\le b\le 400$ also a bounded number of deviations from a greedy construction). None of these searches found a Kempner set beating $G_3$. Walker does not describe the searches as exhaustive. Wróblewski's construction uses Behrend sphere blocks with level-set constraints on digit sums; Kempner sets restrict digit membership. The two approaches are structurally distinct.
+Walker (2022, rev. 2025) conducted an exhaustive branch-and-bound search over Kempner sets in bases $b\le 120$, finding no improvement to $f(3)$. Wróblewski's construction uses Behrend sphere blocks with level-set constraints on digit sums; Kempner sets restrict digit membership. The two approaches are structurally distinct.
 
 On the upper-bound side, there has been substantial recent progress on $3$-term progression-free sets. Bloom and Sisask (2020) proved quantitative density bounds on $3$-AP-free sets that imply $f(3)<\infty$. Kelley and Meka (2023) obtained substantially stronger quantitative bounds. Bloom and Sisask (2023) gave an exposition and refinement of the Kelley–Meka method. Raghavan (2026) further improved the exponent to $1/6$ up to a $\log\log N$ factor. These works concern upper bounds for $r_3(N)$, not explicit numerical upper bounds for the harmonic sum $f(3)$. To the author's knowledge, no explicit numerical upper bound for $f(3)$ has yet been published.
 
 The best explicit lower bound prior to the April 2026 computation remained Wróblewski's construction. The April theorem improved the printed digits to $3.0084928720$. The present revision records a longer explicit chain and a larger truncated lower bound, still of the same pairing type, and still a finite-construction statement.
 
-Behrend (1946) is the classical source of the sphere-in-the-box construction of which the blocks $B(p,q,r)$ are a discrete form. Higham (2002) is the reference for the floating-point summation bounds discussed in §3.3.
+Behrend (1946) is the classical source of the sphere-in-the-box construction of which the blocks $B(p,q,r)$ are a discrete form. Higham (2002) is the reference for the $Z_{11}$ summation-error bound.
 
 ---
 
@@ -488,8 +469,6 @@ Behrend (1946) is the classical source of the sphere-in-the-box construction of 
 The April 2026 text was developed with the assistance of AI systems from OpenAI, Anthropic, Google, and xAI during March–April 2026, used for editorial feedback, code review discussion, literature cross-checking, and reproducibility review. All long production computations, local reruns, smoke tests, checkpoint validation, and final judgment about the April claims were performed by the author in a local Apple MacBook Pro terminal environment.
 
 The August 2026 analytic extension used Grok (xAI) and Gemini (Google) as advisory tools: for discussion of the even-$p$ Jensen increment, for interval-hull and $T_p$-identity audit scripts, and for editorial comments on claim boundaries. Those systems did not author the lemmas, did not supply unsourced numerical claims, and were not treated as a proof assistant of record. All AI-assisted suggestions in both periods were treated as advisory rather than authoritative.
-
-The November 2026 corrections (v2.1) followed a review of the published records by Claude (Anthropic). The corrected text and the exact-integer recheck program `recheck_f3_raw_chain_Z11.py` were drafted with Grok (xAI) assistance and reviewed by the author.
 
 The author takes full responsibility for the correctness, wording, and scope of all claims. The recursive pairing construction and the proof of $3$-AP-freeness of the pairing are due to Wróblewski (1984). The April computational implementation, overflow safeguards, floating-point error certificate, and the $Z_{11}$ theorem are the contribution of the first version of this paper. The written general forms of Lemmas 1 and 2, Proposition 1, the recording of the July adaptive certificate, the $Z_{24}$ integer checkpoint, and the exact-rational extension through $Z_{32}$ are the contribution of this revision.
 
@@ -528,8 +507,8 @@ Exact node counts from the packet JSON files, rechecked by `verify_frontier.py`.
 ---
 
 Correspondence: ORCID 0000-0003-4072-6191\
-This version (2.1) DOI: assigned at publication; version 2.0 DOI: 10.5281/zenodo.24486265\
+This version DOI: 10.5281/zenodo.24486265\
 Canonical v1 DOI: 10.5281/zenodo.19722202 (concept 10.5281/zenodo.19722201)\
 © 2026 Darby Bailey McDonough. CC BY 4.0.
 
-*v2, August 2026; v2.1 corrections, November 2026.*
+*v2, August 2026.*
