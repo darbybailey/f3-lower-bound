@@ -1,0 +1,70 @@
+[lean] OMAStatements/S_erdos_169
+/tmp/f3-audit-113/OMAStatements/S_erdos_169.lean:40:8: warning: declaration uses `sorry`
+[lean] DigitEnergy
+'Erdos169F3.Tnat_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] MixedBlock
+'Erdos169F3.blockFinset_ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] Counts
+'Erdos169F3.card_blockFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] Bounds
+'Erdos169F3.bounds_blockFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] Windows
+[lean] TableDefs
+[lean] TableDP0
+[lean] TableDP1
+[lean] TableDP2
+[lean] TableDP3
+[lean] TableDP4
+[lean] TableDP5
+[lean] TableDP6
+[lean] TableDP7
+[lean] Table
+/tmp/f3-audit-113/Table.lean:18:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/f3-audit-113/Table.lean:21:0: warning: Definition `witness_geometry` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'Erdos169F3.witness_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] Leaf
+[lean] Partition
+[lean] Harmonic
+'Erdos169F3.prefixLower_le_sum_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] WitnessMass
+'Erdos169F3.total_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] SeedSplit
+[lean] FastSeed
+[lean] SeedPart5
+[lean] SeedPart6
+[lean] SeedPart7
+[lean] FastPart0
+[lean] FastPart1
+[lean] FastPart2
+[lean] FastPart3
+[lean] FastPart4
+[lean] FastPart5
+[lean] FastPart6
+[lean] FastPart7
+[lean] FastSeedValue
+'Erdos169F3.lower_Z0' depends on axioms: [propext, Quot.sound]
+[lean] StageValues0
+[lean] StageValues1
+[lean] StageValues2
+[lean] StageValues3
+[lean] StageValues4
+[lean] StageValues5
+[lean] StageValues6
+[lean] StageValues7
+[lean] StageValues
+[lean] CertifiedTotal
+'Erdos169F3.exact_total' depends on axioms: [propext, Quot.sound]
+[lean] F3MixedRadix16
+/tmp/f3-audit-113/F3MixedRadix16.lean:8:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Erdos169F3.f3_113stage_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] F3BridgeFromWitness
+'F3Review.f3_from_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] F3BridgeOMA
+'erdos_169_f3_ge_30085948945' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_169_f3_113stage_exact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
