@@ -1,0 +1,5 @@
+[lean] F3BridgeFromWitness
+'F3Review.f3_from_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean] F3BridgeOMA
+'erdos_169_f3_ge_30085948945' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_169_f3_113stage_exact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
